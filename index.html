@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentim — Abdulvahobning shaxsiy AI yordamchisi</title>
+<meta name="description" content="Agentim — Telegramda ishlaydigan shaxsiy AI yordamchi va AsosIT moliyachisi. Kassa, qarzlar, hisobotlar va yechim hisobi: raqam xotiradan emas, jonli manbadan.">
+<meta property="og:title" content="Agentim — shaxsiy AI yordamchi">
+<meta property="og:description" content="Telegramda ishlaydigan AI yordamchi va moliyachi. Jonli raqamlar, dalil bilan javob.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0B09;
+    --ink-2:#111310;
+    --paper:#F3F2EC;
+    --muted:#9B9C93;
+    --line:rgba(243,242,236,.13);
+    --acid:#C9F45B;
+    --acid-dim:rgba(201,244,91,.14);
+    --serif:"Instrument Serif",Georgia,serif;
+    --sans:"Inter",system-ui,-apple-system,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);color:var(--paper);
+    font-family:var(--sans);font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;overflow-x:hidden;
+  }
+  ::selection{background:var(--acid);color:var(--ink)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(10,11,9,.78);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:600;letter-spacing:-.02em}
+  .mark{
+    width:26px;height:26px;border-radius:7px;background:var(--acid);
+    display:grid;place-items:center;color:#0A0B09;font-family:var(--serif);
+    font-size:17px;line-height:1;padding-bottom:2px;
+  }
+  .nav-links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--paper)}
+  .nav-cta{
+    font-size:13.5px;font-weight:500;padding:9px 17px;border-radius:99px;
+    border:1px solid var(--line);transition:.2s;
+  }
+  .nav-cta:hover{background:var(--acid);color:var(--ink);border-color:var(--acid)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:96px 0 84px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:-30% -10% auto -10%;height:640px;
+    background:radial-gradient(ellipse at 50% 0%,rgba(201,244,91,.10),transparent 62%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--acid);display:flex;align-items:center;gap:10px;margin-bottom:30px;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--acid);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+  h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(46px,7.4vw,92px);line-height:.98;letter-spacing:-.025em;
+    max-width:15ch;
+  }
+  h1 em{font-style:italic;color:var(--acid)}
+  .lede{
+    margin-top:30px;max-width:56ch;font-size:clamp(16px,1.5vw,19px);
+    color:#C9CAC1;font-weight:300;line-height:1.62;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:38px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--acid);color:#0A0B09;font-weight:600;font-size:15px;
+    padding:14px 26px;border-radius:99px;transition:.22s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(201,244,91,.22)}
+  .btn-ghost{
+    background:transparent;color:var(--paper);border:1px solid var(--line);font-weight:500;
+  }
+  .btn-ghost:hover{background:rgba(243,242,236,.05);box-shadow:none;border-color:rgba(243,242,236,.3)}
+
+  .facts{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    margin-top:74px;border-top:1px solid var(--line);
+  }
+  .fact{padding:24px 22px 4px 0;border-right:1px solid var(--line)}
+  .fact:last-child{border-right:0}
+  .fact dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .fact dd{font-family:var(--serif);font-size:27px;margin-top:7px;letter-spacing:-.01em}
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0;border-top:1px solid var(--line)}
+  .sec-head{display:grid;grid-template-columns:230px 1fr;gap:40px;align-items:start;margin-bottom:52px}
+  .sec-num{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:9px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1.06;letter-spacing:-.02em;max-width:20ch}
+  .sec-sub{margin-top:16px;color:#B9BAB1;font-weight:300;max-width:52ch;font-size:16px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+  .card{
+    background:var(--ink);padding:30px 26px 34px;transition:.25s;
+  }
+  .card:hover{background:var(--ink-2)}
+  .card-ico{
+    width:34px;height:34px;border-radius:9px;border:1px solid var(--line);
+    display:grid;place-items:center;color:var(--acid);margin-bottom:20px;
+    font-family:var(--mono);font-size:13px;
+  }
+  .card h3{font-size:16.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:9px}
+  .card p{font-size:14.2px;color:#A9AAA1;font-weight:300;line-height:1.62}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+  .step{position:relative;padding-top:26px;border-top:1px solid var(--line)}
+  .step-n{font-family:var(--mono);font-size:11px;color:var(--acid);letter-spacing:.12em}
+  .step h3{font-family:var(--serif);font-size:23px;font-weight:400;margin:12px 0 10px;letter-spacing:-.01em}
+  .step p{font-size:14.4px;color:#A9AAA1;font-weight:300}
+
+  /* ---------- principles ---------- */
+  .rules{display:grid;gap:0;border-top:1px solid var(--line)}
+  .rule{
+    display:grid;grid-template-columns:230px 1fr;gap:40px;
+    padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline;
+  }
+  .rule dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--acid)}
+  .rule dd{font-size:16.5px;color:#D6D7CE;font-weight:300;max-width:62ch}
+  .rule dd b{font-weight:500;color:var(--paper)}
+
+  /* ---------- quote ---------- */
+  .quote{text-align:center;padding:100px 0}
+  .quote blockquote{
+    font-family:var(--serif);font-size:clamp(26px,3.9vw,42px);line-height:1.24;
+    letter-spacing:-.02em;max-width:24ch;margin:0 auto;
+  }
+  .quote blockquote em{font-style:italic;color:var(--acid)}
+  .quote figcaption{
+    margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);
+  }
+
+  /* ---------- cta ---------- */
+  .cta{padding:96px 0;border-top:1px solid var(--line);position:relative;overflow:hidden}
+  .cta::before{
+    content:"";position:absolute;inset:auto -10% -60% -10%;height:420px;
+    background:radial-gradient(ellipse at 50% 100%,rgba(201,244,91,.10),transparent 60%);
+  }
+  .cta-inner{position:relative;display:grid;grid-template-columns:1fr auto;gap:44px;align-items:center}
+  .cta h2{max-width:24ch}
+  .cta p{margin-top:18px;color:#B9BAB1;font-weight:300;max-width:46ch;font-size:16px}
+  .tg{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:16px}
+  .tg span{color:var(--paper)}
+
+  footer{border-top:1px solid var(--line);padding:30px 0}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .foot b{color:var(--paper);font-weight:500}
+
+  @media(max-width:880px){
+    .nav-links{display:none}
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .fact:nth-child(2){border-right:0}
+    .fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid var(--line)}
+    .grid{grid-template-columns:1fr 1fr}
+    .sec-head{grid-template-columns:1fr;gap:16px}
+    .sec-num{padding-top:0}
+    .steps{grid-template-columns:1fr;gap:26px}
+    .rule{grid-template-columns:1fr;gap:10px}
+    .cta-inner{grid-template-columns:1fr}
+    .hero{padding:66px 0 60px}
+  }
+  @media(max-width:560px){
+    .grid{grid-template-columns:1fr}
+    .wrap{padding:0 20px}
+    .hero-actions .btn{width:100%;justify-content:center}
+    section{padding:62px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark">A</span> Agentim</a>
+    <nav class="nav-links">
+      <a href="#imkon">Imkoniyatlar</a>
+      <a href="#ishlash">Ishlash tartibi</a>
+      <a href="#tamoyil">Tamoyillar</a>
+    </nav>
+    <a class="nav-cta" href="https://t.me/b44_f716f1d082d6dca1_bot" target="_blank" rel="noopener">Telegramda yozish</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" style="border-top:0">
+    <div class="wrap">
+      <div class="eyebrow"><span class="dot"></span> Shaxsiy AI yordamchi · 24/7 ishlaydi</div>
+      <h1>Ishni topshirsangiz, <em>oxirigacha</em> yetkazadi.</h1>
+      <p class="lede">
+        Agentim — Abdulvahobning shaxsiy AI yordamchisi va AsosIT moliyachisi.
+        Telegramda yozasiz: kassa, qarzlar, to'lovlar, hisobot, sayt, eslatma.
+        Javob taxmindan emas, <strong style="font-weight:500;color:#F3F2EC">jonli manbadan</strong> olinadi.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="https://t.me/b44_f716f1d082d6dca1_bot" target="_blank" rel="noopener">Telegramda boshlash →</a>
+        <a class="btn btn-ghost" href="#imkon">Nima qila oladi</a>
+      </div>
+
+      <dl class="facts">
+        <div class="fact"><dt>Ish rejimi</dt><dd>24 / 7</dd></div>
+        <div class="fact"><dt>Til</dt><dd>O'zbek, matn va ovoz</dd></div>
+        <div class="fact"><dt>Moliya manbasi</dt><dd>finance.asosit.uz</dd></div>
+        <div class="fact"><dt>Javob usuli</dt><dd>Raqam + dalil</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="imkon">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">01 — Imkoniyatlar</div>
+        <div>
+          <h2>Kundalik ishning og'ir qismini o'z ustiga oladi.</h2>
+          <p class="sec-sub">Har bir imkoniyat haqiqiy ish jarayonidan chiqqan: moliya, nazorat, hujjat va aloqa.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-ico">₴</div>
+          <h3>Moliya nazorati</h3>
+          <p>Kassa, qarzdorlar, muddati o'tgan to'lovlar, oylik P&amp;L. Har safar jonli API'dan o'qiladi, eski raqam ishlatilmaydi.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico">=</div>
+          <h3>Yechim hisobi</h3>
+          <p>«Yechsammi?» degan savolga aniq javob: kassa − qarzlar − 10 mln zaxira. Natija: mumkin yoki yechma.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico">◧</div>
+          <h3>Hisobot va brifing</h3>
+          <p>Loyiha holati, sheriklar ulushi (55/45), oylik xarajatlar. Kerak bo'lsa bir varaqli xulosa yoki to'liq jadval.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico">◎</div>
+          <h3>Telegram, ovoz va chek</h3>
+          <p>Matn, ovozli xabar (o'zbek tilida aniq o'girish) va rasm: to'lov chekidan summa, sana va kartani o'qiydi.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico">⟳</div>
+          <h3>Avtomatlashtirish</h3>
+          <p>Jadval bo'yicha ishlaydigan vazifalar: eslatmalar, monitoring, kunlik digest, lead kuzatuvi.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico">⌘</div>
+          <h3>Sayt va hujjat</h3>
+          <p>Landing page, tijorat taklifi, taqdimot, jadval. Kod yozadi, tekshiradi va havola bilan topshiradi.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ishlash">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">02 — Ish tartibi</div>
+        <div>
+          <h2>Uch qadam. Ortiqcha suhbat yo'q.</h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">QADAM 01</div>
+          <h3>Topshiriq</h3>
+          <p>Bir gapda yozasiz. Aniq bo'lmagan joyni o'zi aniqlab oladi, kerak bo'lsa bitta savol beradi.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">QADAM 02</div>
+          <h3>Tekshirish</h3>
+          <p>Manbani ochadi: moliya API, hujjat, chat tarixi, sayt. Taxminni fakt deb ko'rsatmaydi.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">QADAM 03</div>
+          <h3>Natija</h3>
+          <p>Ish tugagan holatda javob: raqam, havola yoki fayl. To'siq bo'lsa aniq aytadi va keyingi qadamni beradi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tamoyil">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">03 — Tamoyillar</div>
+        <div>
+          <h2>Ishonch uchun qoidalar.</h2>
+        </div>
+      </div>
+      <dl class="rules">
+        <div class="rule">
+          <dt>Manba</dt>
+          <dd>Raqam <b>xotiradan emas</b>, har safar jonli manbadan olinadi. Eski hisobot bilan yangisini aralashtirmaydi.</dd>
+        </div>
+        <div class="rule">
+          <dt>Aniqlik</dt>
+          <dd><b>Fakt, taxmin va reja</b> alohida aytiladi. Bajarilmagan ishni bajarildi demaydi.</dd>
+        </div>
+        <div class="rule">
+          <dt>Chegara</dt>
+          <dd>Ruxsat va maxfiylik chegarasiga rioya qiladi. To'siq bo'lsa <b>yashirmaydi</b>, aniq aytadi.</dd>
+        </div>
+        <div class="rule">
+          <dt>Til</dt>
+          <dd>Qisqa va aniq gapiradi: ortiqcha maqtov, ortiqcha izoh yo'q. Kerak bo'lsa batafsil hisobot beradi.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="quote" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <figure>
+        <blockquote>Vazifa tugagach <em>natija</em> aytiladi, jarayon emas.</blockquote>
+        <figcaption>Agentim · ish uslubi</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>Bitta xabar bilan boshlanadi.</h2>
+        <p>Telegramda yozing: «kassada qancha», «qarzdorlar kim», «yechim qilsam bo'ladimi» yoki «shu mijozga landing kerak».</p>
+        <div class="tg">Telegram: <span>@b44_f716f1d082d6dca1_bot</span></div>
+      </div>
+      <a class="btn" href="https://t.me/b44_f716f1d082d6dca1_bot" target="_blank" rel="noopener">Yozishni boshlash →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>Agentim</b> — Abdulvahob Abdullayevning shaxsiy AI yordamchisi</div>
+    <div>AsosIT · 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
