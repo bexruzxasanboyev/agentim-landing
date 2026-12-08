@@ -87,6 +87,20 @@
   .cards b{font-weight:700;color:var(--ink)}
   .pad{padding:0 calc(var(--s)*20)}
 
+  /* ---------- AMENITIES ---------- */
+  .amen-list{display:grid;grid-template-columns:1fr;gap:0;padding:0 calc(var(--s)*20)}
+  .amen-list li{display:flex;align-items:flex-start;gap:calc(var(--s)*9);
+                padding:calc(var(--s)*9) 0;border-bottom:1px solid #F0F4F1;
+                font-size:calc(var(--s)*13.5);line-height:calc(var(--s)*18);color:#2B3A31}
+  .amen-list li:last-child{border-bottom:0}
+  .amen-list .ck{flex:none;width:calc(var(--s)*17);height:calc(var(--s)*17);margin-top:calc(var(--s)*1);
+                 border-radius:50%;background:#E4F6EA;color:var(--g2);
+                 display:grid;place-items:center;font-size:calc(var(--s)*10);font-weight:700}
+  .note{margin:calc(var(--s)*16) calc(var(--s)*20) 0;padding:calc(var(--s)*14) calc(var(--s)*16);
+        border-radius:calc(var(--s)*16);background:#F6F8F6;border:1px solid #E7EDE8;
+        font-size:calc(var(--s)*12.5);line-height:calc(var(--s)*18);color:#4C6156}
+  .note b{color:var(--ink);font-weight:700}
+
   /* ---------- BONUS ---------- */
   .bonus{display:flex;gap:calc(var(--s)*14);align-items:center;
          margin:calc(var(--s)*26) calc(var(--s)*20) 0;padding:calc(var(--s)*16);
@@ -180,6 +194,44 @@
       <p><b>Oyiga $650</b> — o'z uyingiz uchun yoki ijraga berib daromad olish uchun mos to'lov</p>
     </li>
   </ul>
+
+  <h2 class="ttl">Qo'shimcha imtiyoz va qulayliklar</h2>
+  <ul class="amen-list">
+    <li><span class="ck">✓</span><span>Infinity basseyn</span></li>
+    <li><span class="ck">✓</span><span>Xovli basseyni</span></li>
+    <li><span class="ck">✓</span><span>Sport zal</span></li>
+    <li><span class="ck">✓</span><span>Tomdagi restoranda 15% chegirma</span></li>
+    <li><span class="ck">✓</span><span>Bolalar maydonchalari</span></li>
+    <li><span class="ck">✓</span><span>Stadion va bilyard</span></li>
+    <li><span class="ck">✓</span><span>Do'konlar</span></li>
+    <li><span class="ck">✓</span><span>Choyxona</span></li>
+    <li><span class="ck">✓</span><span>Klinika</span></li>
+    <li><span class="ck">✓</span><span>PlayStation</span></li>
+    <li><span class="ck">✓</span><span>Avtomobil transfer xizmati bepul (yoz oyida)</span></li>
+    <li><span class="ck">✓</span><span>Qishki basseyn</span></li>
+    <li><span class="ck">✓</span><span>SPA salon</span></li>
+    <li><span class="ck">✓</span><span>Sauna</span></li>
+    <li><span class="ck">✓</span><span>Karaoke</span></li>
+    <li><span class="ck">✓</span><span>Reception boshqaruv kompaniyasi</span></li>
+    <li><span class="ck">✓</span><span>Kirish eshiklarini onlayn boshqarish</span></li>
+    <li><span class="ck">✓</span><span>Qo'riqlash xizmati 24/7 (bepul)</span></li>
+    <li><span class="ck">✓</span><span>Konsertlar</span></li>
+    <li><span class="ck">✓</span><span>Yopiq premium restoranda 15% chegirma</span></li>
+    <li><span class="ck">✓</span><span>Yashil hudud</span></li>
+    <li><span class="ck">✓</span><span>Video kuzatuv</span></li>
+    <li><span class="ck">✓</span><span>Golf-kar (hudud ichida)</span></li>
+    <li><span class="ck">✓</span><span>Jonli musiqa, musobaqalar va shoular (har kuni)</span></li>
+    <li><span class="ck">✓</span><span>Kir yuvish xizmati (prachka)</span></li>
+    <li><span class="ck">✓</span><span>Konferensiya zali (majlislar zali)</span></li>
+    <li><span class="ck">✓</span><span>Ovqatlanish uchun joylar</span></li>
+    <li><span class="ck">✓</span><span>Elektromobillar uchun zaryadlash stansiyasi</span></li>
+  </ul>
+
+  <div class="note">
+    <b>Qo'shimcha eslatma.</b> Boshqaruv servis kompaniyasi xizmatlari uchun oylik to'lov
+    har bir kv.m uchun <b>2 AQSH dollari</b>. Barcha kommunal to'lovlar xonadon egalari
+    tomonidan amalga oshiriladi.
+  </div>
 
   <div class="bonus">
     <div class="gift">🎁</div>
