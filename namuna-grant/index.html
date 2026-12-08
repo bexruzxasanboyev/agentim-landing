@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bepul dars — Grant olish strategiyasi | 23-dekabr, 17:00</title>
+<meta name="description" content="Top universitetlardan 100% gacha grant olish strategiyasi. Bepul onlayn dars, 23-dekabr soat 17:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080B14;
+    --bg2:#0D1220;
+    --card:#131A2B;
+    --card2:#182136;
+    --line:rgba(255,255,255,.09);
+    --text:#F4F6FB;
+    --muted:#98A2B8;
+    --accent:#FFC94A;
+    --accent2:#FFB01F;
+    --green:#2BD9A0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+  .demo-badge{
+    position:fixed;top:14px;right:14px;z-index:60;
+    background:rgba(255,201,74,.14);border:1px solid rgba(255,201,74,.45);
+    color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.14em;
+    padding:6px 12px;border-radius:999px;backdrop-filter:blur(8px);
+  }
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(8,11,20,.82);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(14px);
+  }
+  .topbar-in{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:10px 20px;max-width:1080px;margin:0 auto;
+  }
+  .tb-left{display:flex;align-items:center;gap:10px;min-width:0}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 0 4px rgba(43,217,160,.15)}
+  .tb-date{font-size:13px;font-weight:700;white-space:nowrap}
+  .tb-date span{color:var(--muted);font-weight:500}
+  .timer{display:flex;gap:6px}
+  .tunit{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:4px 8px;text-align:center;min-width:44px;
+  }
+  .tunit b{display:block;font-size:15px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+  .tunit i{display:block;font-size:9px;color:var(--muted);font-style:normal;letter-spacing:.04em}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:48px 0 40px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-220px;left:50%;transform:translateX(-50%);
+    width:820px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,201,74,.16),transparent 68%);
+    pointer-events:none;
+  }
+  .hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,201,74,.1);border:1px solid rgba(255,201,74,.3);
+    color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.12em;
+    padding:7px 14px;border-radius:999px;margin-bottom:20px;text-transform:uppercase;
+  }
+  h1{
+    font-size:clamp(30px,4.4vw,50px);line-height:1.1;font-weight:800;
+    letter-spacing:-.02em;margin-bottom:18px;
+  }
+  h1 em{color:var(--accent);font-style:normal}
+  .sub{color:var(--muted);font-size:16px;max-width:520px;margin-bottom:26px}
+  .sub b{color:var(--text);font-weight:700}
+  .cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#151000;font-weight:800;font-size:16px;
+    padding:17px 32px;border-radius:14px;border:none;cursor:pointer;
+    text-decoration:none;width:100%;max-width:360px;
+    box-shadow:0 12px 30px -10px rgba(255,201,74,.55);
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 18px 38px -12px rgba(255,201,74,.7)}
+  .cta:active{transform:translateY(0)}
+  .cta-note{font-size:12.5px;color:var(--muted);margin-top:12px}
+  .expert-card{
+    position:relative;border-radius:24px;overflow:hidden;
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);
+  }
+  .expert-card img{display:block;width:100%;height:420px;object-fit:cover;object-position:center 18%}
+  .expert-meta{
+    position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;
+    background:linear-gradient(180deg,transparent,rgba(8,11,20,.92) 55%);
+  }
+  .expert-name{font-size:19px;font-weight:800}
+  .expert-role{font-size:12.5px;color:var(--accent);font-weight:700;margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{
+    font-size:11px;font-weight:700;color:#D8DEEA;
+    background:rgba(255,255,255,.08);border:1px solid var(--line);
+    padding:4px 9px;border-radius:8px;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:52px 0}
+  .sec-head{text-align:center;margin-bottom:34px}
+  .sec-kicker{
+    font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--accent);
+    text-transform:uppercase;margin-bottom:10px;
+  }
+  h2{font-size:clamp(23px,3vw,32px);font-weight:800;letter-spacing:-.01em;line-height:1.2}
+  .items{display:grid;gap:14px}
+  .item{
+    display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:22px;
+  }
+  .item-n{
+    font-size:20px;font-weight:800;color:var(--accent);
+    border-right:1px solid var(--line);padding-right:14px;
+    font-variant-numeric:tabular-nums;
+  }
+  .item-t{font-size:15.5px;font-weight:600;color:#E8ECF5}
+
+  /* ---------- BONUS ---------- */
+  .bonus{
+    display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
+    background:linear-gradient(120deg,rgba(255,201,74,.12),rgba(255,201,74,.03));
+    border:1px solid rgba(255,201,74,.32);border-radius:22px;padding:28px;
+  }
+  .gift{
+    width:64px;height:64px;border-radius:18px;flex:none;
+    display:grid;place-items:center;font-size:28px;
+    background:rgba(255,201,74,.16);border:1px solid rgba(255,201,74,.35);
+  }
+  .bonus h3{font-size:19px;font-weight:800;margin-bottom:6px}
+  .bonus p{color:var(--muted);font-size:14px}
+  .bonus p b{color:var(--accent)}
+
+  /* ---------- FORM ---------- */
+  .form-card{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:26px;
+    padding:34px 28px;max-width:560px;margin:0 auto;
+    box-shadow:0 30px 70px -40px rgba(0,0,0,.9);
+  }
+  .form-card h2{text-align:center;margin-bottom:8px;font-size:24px}
+  .form-card .lead{text-align:center;color:var(--muted);font-size:14px;margin-bottom:24px}
+  label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:7px}
+  input{
+    width:100%;padding:15px 16px;border-radius:12px;font-size:16px;
+    background:#0A0F1B;border:1px solid var(--line);color:var(--text);
+    font-family:inherit;margin-bottom:16px;outline:none;transition:border-color .15s;
+  }
+  input:focus{border-color:rgba(255,201,74,.6);box-shadow:0 0 0 3px rgba(255,201,74,.1)}
+  input::placeholder{color:#5C667C}
+  .form-card .cta{max-width:none;margin-top:4px}
+  .privacy{font-size:11.5px;color:#6C7689;text-align:center;margin-top:14px;line-height:1.5}
+  .success{display:none;text-align:center;padding:8px 0}
+  .success.show{display:block}
+  .success .tick{
+    width:64px;height:64px;border-radius:50%;margin:0 auto 18px;
+    display:grid;place-items:center;font-size:30px;color:#062B1E;
+    background:var(--green);
+  }
+  .success h3{font-size:20px;font-weight:800;margin-bottom:8px}
+  .success p{color:var(--muted);font-size:14px;margin-bottom:20px}
+
+  /* ---------- URGENCY ---------- */
+  .urgency{
+    text-align:center;font-size:14px;font-weight:700;color:var(--accent);
+    background:rgba(255,201,74,.08);border:1px solid rgba(255,201,74,.22);
+    border-radius:12px;padding:13px 18px;max-width:420px;margin:0 auto;
+  }
+  footer{
+    border-top:1px solid var(--line);padding:26px 0 34px;
+    text-align:center;color:#5C667C;font-size:12px;
+  }
+
+  @media(max-width:860px){
+    .hero-in{grid-template-columns:1fr;gap:30px}
+    .expert-card{order:-1;max-width:400px;margin:0 auto;width:100%}
+    .expert-card img{height:360px}
+    .hero{padding:32px 0 28px}
+    .tb-date{font-size:12px}
+    .tunit{min-width:38px;padding:3px 6px}
+    .tunit b{font-size:13px}
+    section{padding:42px 0}
+    .bonus{grid-template-columns:1fr;text-align:left}
+    .form-card{padding:26px 20px}
+    h1{text-align:left}
+  }
+  @media(max-width:420px){
+    .timer{gap:4px}
+    .tunit{min-width:34px}
+    .tunit i{font-size:8px}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-badge">NAMUNA</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="tb-left">
+      <span class="dot"></span>
+      <div class="tb-date">23-dekabr, 17:00 <span>· 1 kunlik</span></div>
+    </div>
+    <div class="timer" id="timer">
+      <div class="tunit"><b id="d">00</b><i>KUN</i></div>
+      <div class="tunit"><b id="h">00</b><i>SOAT</i></div>
+      <div class="tunit"><b id="m">00</b><i>DAQ</i></div>
+      <div class="tunit"><b id="s">00</b><i>SEK</i></div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <div class="kicker">Bepul onlayn dars</div>
+      <h1>Top universitetlardan <em>100% gacha grant</em> olish strategiyasi</h1>
+      <p class="sub">
+        Bir kechada <b>700+ o'quvchi</b> bilan sinovdan o'tgan tizim: qaysi elementni
+        qachon o'rganish kerakligini aniq bilasiz. 23-dekabr, soat 17:00 da boshlanadi.
+      </p>
+      <button class="cta" onclick="scrollToForm()">Ro'yxatdan o'tish →</button>
+      <p class="cta-note">Joylar soni cheklangan. Qatnashish bepul.</p>
+    </div>
+
+    <div class="expert-card">
+      <img src="https://base44.app/api/apps/6a07b2abce5b538c34b33180/files/mp/public/6a07b2abce5b538c34b33180/cf71d3d57484f4cd792b177004840804_eb8fc5c17c97ac6a36f2a2aa1203a402_file_495.jpg" alt="Yorqinbek Zafarovich">
+      <div class="expert-meta">
+        <div class="expert-name">Yorqinbek Zafarovich</div>
+        <div class="expert-role">HERO ACADEMY asoschisi</div>
+        <div class="chips">
+          <span class="chip">SAT 1550</span>
+          <span class="chip">IELTS 8.0</span>
+          <span class="chip">4 yillik tajriba</span>
+          <span class="chip">700+ o'quvchi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- WHAT YOU GET -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Bepul darsda siz</div>
+      <h2>Darsdan keyin aniq reja bilan chiqasiz</h2>
+    </div>
+    <div class="items">
+      <div class="item">
+        <div class="item-n">01</div>
+        <div class="item-t">Qaysi elementni qachon va qanday ketma-ketlikda o'rganish kerakligini bilib olasiz.</div>
+      </div>
+      <div class="item">
+        <div class="item-n">02</div>
+        <div class="item-t">Grant olish uchun kerak bo'ladigan 6 ta asosiy elementni aniq ajratib olasiz.</div>
+      </div>
+      <div class="item">
+        <div class="item-n">03</div>
+        <div class="item-t">700+ o'quvchining real natijasi asosida ishlaydigan strategiyani qo'lga kiritasiz.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="bonus">
+      <div class="gift">🎁</div>
+      <div>
+        <h3>Bonus: shaxsiy diagnostika</h3>
+        <p>Darsga qatnashganlar uchun <b>bepul shaxsiy diagnostika</b> — hozirgi darajangiz va keyingi qadamingiz aniqlanadi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="royxat" style="padding-top:0">
+  <div class="wrap">
+    <div class="form-card">
+      <div id="formView">
+        <h2>Ro'yxatdan o'tish</h2>
+        <p class="lead">Raqamingizni qoldiring, kanal havolasini darhol olasiz</p>
+        <form id="leadForm" onsubmit="return submitLead(event)">
+          <label for="name">Ismingiz</label>
+          <input id="name" name="name" type="text" placeholder="Masalan: Aziz" required>
+          <label for="phone">Telefon raqam</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" required>
+          <button class="cta" type="submit">Ro'yxatdan o'tdim →</button>
+          <p class="privacy">Ma'lumotlaringiz faqat dars haqida xabar berish uchun ishlatiladi.</p>
+        </form>
+      </div>
+
+      <div class="success" id="successView">
+        <div class="tick">✓</div>
+        <h3>Raqamingiz qabul qilindi</h3>
+        <p>Endi Telegram kanalga o'ting va dars havolasini oling.</p>
+        <a class="cta" href="#" id="channelLink">Telegram kanalga o'tish →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<div class="wrap" style="padding-bottom:10px">
+  <div class="urgency">Shoshiling, joylar oz qoldi!</div>
+</div>
+
+<footer>
+  <div class="wrap">HERO ACADEMY · Bepul onlayn dars · 23-dekabr, 17:00</div>
+</footer>
+
+<script>
+  // ---- Countdown: 23 December 2026, 17:00 Tashkent (UTC+5) ----
+  var target = new Date('2026-12-23T17:00:00+05:00').getTime();
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function tick(){
+    var diff = target - Date.now();
+    if (diff < 0) diff = 0;
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    document.getElementById('d').textContent = pad(d);
+    document.getElementById('h').textContent = pad(h);
+    document.getElementById('m').textContent = pad(m);
+    document.getElementById('s').textContent = pad(s);
+  }
+  tick(); setInterval(tick, 1000);
+
+  function scrollToForm(){
+    document.getElementById('royxat').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  // ---- Lead form ----
+  function submitLead(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    if (!name || phone.replace(/\D/g,'').length < 9){ return false; }
+
+    // Google Sheets (Apps Script) webhook — ulanish uchun URL shu yerga qo'yiladi
+    var SHEET_WEBHOOK = '';
+    var payload = {
+      name: name,
+      phone: phone,
+      direction: 'grant',
+      utm_source: new URLSearchParams(location.search).get('utm_source') || '',
+      utm_campaign: new URLSearchParams(location.search).get('utm_campaign') || '',
+      page: location.pathname,
+      created_at: new Date().toISOString()
+    };
+    if (SHEET_WEBHOOK){
+      fetch(SHEET_WEBHOOK, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(payload)});
+    } else {
+      console.log('LEAD (demo):', payload);
+    }
+
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('successView').classList.add('show');
+    return false;
+  }
+</script>
+</body>
+</html>
