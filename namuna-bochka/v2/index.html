@@ -253,6 +253,9 @@
       <p class="lead">Taqdimot havolasini Telegram orqali yuboramiz</p>
       <form id="leadForm" novalidate>
         <div class="field">
+          <input type="text" id="name" name="name" placeholder="Ismingiz" autocomplete="name">
+        </div>
+        <div class="field">
           <span class="cc">🇺🇿 +998</span>
           <input type="tel" id="phone" name="phone" inputmode="numeric" placeholder="90 123 45 67" autocomplete="tel">
         </div>
@@ -302,38 +305,70 @@
     });
   });
 
-  // ---------- Lead submit ----------
-  var SHEET_WEBHOOK = '';   // Apps Script URL shu yerga qo'yiladi
+  // ---------- Lead submit -> Base44 saytLeadApi ----------
+  var LEAD_API = 'https://agentim-34b33180.base44.app/functions/saytLeadApi';
+  var SITE_SLUG = 'serix-bochka-v2';
   var CHANNEL_URL = '';     // t.me havolasi shu yerga qo'yiladi
+
+  function sid(){
+    var v = sessionStorage.getItem('sid');
+    if (!v){ v = Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem('sid', v); }
+    return v;
+  }
 
   document.getElementById('leadForm').addEventListener('submit', function(e){
     e.preventDefault();
-    var raw = document.getElementById('phone').value.replace(/\D/g, '');
-    if (raw.length < 9){
-      document.getElementById('phoneError').classList.add('show');
-      return;
+    var nameEl = document.getElementById('name');
+    var phoneEl = document.getElementById('phone');
+    var errEl = document.getElementById('phoneError');
+    var btn = this.querySelector('button[type=submit]');
+    var name = nameEl.value.trim();
+    var raw = phoneEl.value.replace(/\D/g, '');
+
+    if (name.length < 2){
+      errEl.textContent = 'Ismingizni yozing';
+      errEl.classList.add('show'); nameEl.focus(); return;
     }
+    if (raw.length < 9){
+      errEl.textContent = 'Telefon raqam to\'liq emas';
+      errEl.classList.add('show'); phoneEl.focus(); return;
+    }
+    errEl.classList.remove('show');
+
     var qs = new URLSearchParams(location.search);
     var payload = {
-      phone: '+998' + raw.slice(-9),
-      direction: 'bochka-v2',
-      offer: '$7000 down / $650 x 60',
+      slug: SITE_SLUG,
+      name: name,
+      phone: '998' + raw.slice(-9),
+      session_id: sid(),
+      direction: 'serix-bochka-v2',
       utm_source: qs.get('utm_source') || '',
       utm_medium: qs.get('utm_medium') || '',
       utm_campaign: qs.get('utm_campaign') || '',
-      page: location.pathname,
-      created_at: new Date().toISOString()
+      page: location.pathname
     };
-    if (SHEET_WEBHOOK){
-      fetch(SHEET_WEBHOOK, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(payload)});
-    } else {
-      console.log('LEAD (demo):', payload);
-    }
-    document.getElementById('formView').style.display = 'none';
-    var sv = document.getElementById('successView');
-    sv.classList.add('show');
-    if (CHANNEL_URL) document.getElementById('channelLink').href = CHANNEL_URL;
-    sv.scrollIntoView({behavior:'smooth', block:'center'});
+
+    btn.disabled = true;
+    var label = btn.textContent;
+    btn.textContent = 'Yuborilmoqda…';
+
+    fetch(LEAD_API, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)})
+      .then(function(r){ return r.json(); })
+      .catch(function(){ return {ok:false}; })
+      .then(function(res){
+        if (res && res.ok){
+          document.getElementById('formView').style.display = 'none';
+          var sv = document.getElementById('successView');
+          sv.classList.add('show');
+          if (CHANNEL_URL) document.getElementById('channelLink').href = CHANNEL_URL;
+          sv.scrollIntoView({behavior:'smooth', block:'center'});
+        } else {
+          btn.disabled = false; btn.textContent = label;
+          errEl.textContent = 'Yuborishda xatolik. Qayta urinib ko\'ring';
+          errEl.classList.add('show');
+        }
+      });
+    return false;
   });
 </script>
 </body>
