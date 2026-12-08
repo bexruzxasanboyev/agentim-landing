@@ -46,11 +46,17 @@
         box-shadow:0 calc(var(--s)*14) calc(var(--s)*30) rgba(15,26,20,.16)}
   .hero img{width:100%;height:calc(var(--s)*220);object-fit:cover}
   .btn{display:flex;align-items:center;justify-content:center;width:100%;
-       height:calc(var(--s)*58);margin-top:calc(var(--s)*18);border:0;border-radius:calc(var(--s)*16);
-       background:linear-gradient(180deg,var(--g),var(--g2));color:#fff;
-       font-family:var(--h);font-weight:600;font-size:calc(var(--s)*17);letter-spacing:-.01em;
-       text-transform:uppercase;cursor:pointer;box-shadow:0 calc(var(--s)*10) calc(var(--s)*22) rgba(45,174,84,.34);
-       transition:transform .16s ease}
+       height:calc(var(--s)*58);margin-top:calc(var(--s)*18);border:1px solid rgba(60,34,14,.45);
+       border-radius:calc(var(--s)*14);color:#fff;
+       background-image:repeating-linear-gradient(92deg,rgba(255,255,255,.055) 0 1.5px,rgba(0,0,0,.045) 1.5px 5px,rgba(255,255,255,.03) 5px 7px),
+                        linear-gradient(180deg,#B07A44 0%,#9B6237 52%,#87532B 100%);
+       background-blend-mode:overlay,normal;
+       font-family:var(--h);font-weight:600;font-size:calc(var(--s)*16.5);letter-spacing:.01em;
+       text-transform:uppercase;cursor:pointer;
+       box-shadow:0 calc(var(--s)*10) calc(var(--s)*22) rgba(135,83,43,.34),inset 0 1px 0 rgba(255,255,255,.18);
+       text-shadow:0 1px 1px rgba(0,0,0,.25);
+       transition:transform .16s ease,filter .16s ease}
+  .btn:hover{filter:brightness(1.05)}
   .btn:active{transform:scale(.985)}
   .timer{margin-top:calc(var(--s)*12);text-align:center;font-size:calc(var(--s)*14);color:var(--muted)}
   .timer b{font-family:var(--h);font-weight:600;font-size:calc(var(--s)*17);color:var(--ink);
@@ -161,7 +167,7 @@
       <img src="/agentim-landing/namuna-bochka/images/hero.jpg" alt="Bochka apartament majmuasi" fetchpriority="high">
     </div>
 
-    <button class="btn openForm" type="button">Taqdimotda qatnashish</button>
+    <button class="btn openForm" type="button">Taqdimotda qatnashish →</button>
     <p class="timer" id="timer">Yuklanmoqda…</p>
   </div>
 
