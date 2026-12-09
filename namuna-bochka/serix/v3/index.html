@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serix Bochka Resort — 50 ta apartament, 48 oygacha | 23-dekabr 17:00</title>
+<meta name="description" content="Serix Bochka Resort: 50 ta apartamentdan birini 7 000 $ boshlang'ich to'lov bilan band qiling. 48 oygacha bo'lib to'lash. 23-dekabr, 17:00 jonli efir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --s:calc(min(100vw,480px)/390);
+    --bg:#15130F;
+    --panel:#1E1B15;
+    --gold:#D8A94A;
+    --gold2:#B8873A;
+    --text:#F3EFE6;
+    --muted:#9A9184;
+    --line:rgba(243,239,230,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;overflow-x:hidden}
+  img{display:block}
+  ol,ul{list-style:none}
+  .pg{max-width:480px;margin:0 auto;padding-bottom:calc(var(--s)*96)}
+
+  /* HERO */
+  .hero{position:relative;height:calc(var(--s)*560)}
+  .hero img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  .hero .g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,19,15,.82) 0%,rgba(21,19,15,.25) 34%,rgba(21,19,15,.94) 100%)}
+  .top{position:absolute;top:calc(var(--s)*16);left:calc(var(--s)*16);right:calc(var(--s)*16);display:flex;justify-content:space-between;align-items:center}
+  .top img{width:calc(var(--s)*104);height:auto;background:#fff;border-radius:calc(var(--s)*8);padding:calc(var(--s)*5) calc(var(--s)*7)}
+  .top .d{font-size:calc(var(--s)*11);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+  .hero .txt{position:absolute;left:calc(var(--s)*20);right:calc(var(--s)*20);bottom:calc(var(--s)*26)}
+  .hero .kicker{font-family:'Oswald';font-size:calc(var(--s)*12);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font-family:'Oswald';font-weight:600;font-size:calc(var(--s)*31);line-height:1.1;text-transform:uppercase;margin-top:calc(var(--s)*10)}
+  .hero h1 b{color:var(--gold);font-weight:700}
+
+  /* COUNTDOWN STRIP */
+  .cd{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*10);
+      margin:calc(var(--s)*-22) calc(var(--s)*18) 0;position:relative;z-index:3;
+      background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--s)*14);
+      padding:calc(var(--s)*12) calc(var(--s)*14)}
+  .cd .l{font-size:calc(var(--s)*10);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .cd .v{font-family:'Oswald';font-size:calc(var(--s)*20);letter-spacing:.06em;color:var(--gold)}
+
+  /* OFFER ROWS */
+  .rows{margin:calc(var(--s)*22) calc(var(--s)*18) 0;border-top:1px solid var(--line)}
+  .rows li{display:flex;align-items:baseline;justify-content:space-between;gap:calc(var(--s)*12);
+           padding:calc(var(--s)*15) 0;border-bottom:1px solid var(--line)}
+  .rows .k{font-size:calc(var(--s)*12.5);color:var(--muted)}
+  .rows .v{font-family:'Oswald';font-size:calc(var(--s)*20);color:var(--text);text-align:right}
+  .rows .v b{color:var(--gold)}
+
+  /* CTA */
+  .cta{display:flex;align-items:center;justify-content:center;gap:calc(var(--s)*8);
+       width:calc(100% - calc(var(--s)*36));height:calc(var(--s)*58);margin:calc(var(--s)*22) auto 0;border:0;cursor:pointer;
+       border-radius:calc(var(--s)*14);background:linear-gradient(180deg,var(--gold),var(--gold2));
+       color:#1A1509;font-family:'Oswald';font-weight:700;font-size:calc(var(--s)*18);letter-spacing:.06em;text-transform:uppercase;
+       box-shadow:0 calc(var(--s)*12) calc(var(--s)*26) rgba(216,169,74,.22)}
+
+  /* STEPS as chips */
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--s)*8);margin:calc(var(--s)*24) calc(var(--s)*18) 0}
+  .chips div{background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--s)*12);padding:calc(var(--s)*11)}
+  .chips span{display:block;font-family:'Oswald';font-size:calc(var(--s)*16);color:var(--gold)}
+  .chips b{display:block;font-size:calc(var(--s)*11.5);line-height:1.3;margin-top:calc(var(--s)*5)}
+
+  /* BONUS */
+  .bonus{margin:calc(var(--s)*22) calc(var(--s)*18) 0;border:1px solid rgba(216,169,74,.45);border-radius:calc(var(--s)*16);
+         padding:calc(var(--s)*16);background:linear-gradient(135deg,rgba(216,169,74,.12),rgba(216,169,74,0))}
+  .bonus .big{font-family:'Oswald';font-size:calc(var(--s)*40);line-height:1;color:var(--gold)}
+  .bonus b{display:block;font-size:calc(var(--s)*13.5);margin-top:calc(var(--s)*6)}
+  .bonus p{font-size:calc(var(--s)*12);line-height:1.45;color:var(--muted);margin-top:calc(var(--s)*4)}
+
+  /* AMENITIES as rows */
+  .h2{font-family:'Oswald';font-size:calc(var(--s)*22);text-transform:uppercase;letter-spacing:.06em;
+      margin:calc(var(--s)*28) calc(var(--s)*18) calc(var(--s)*6)}
+  .am{margin:0 calc(var(--s)*18)}
+  .am li{display:flex;align-items:center;gap:calc(var(--s)*12);padding:calc(var(--s)*11) 0;border-bottom:1px solid var(--line)}
+  .am img{width:calc(var(--s)*64);height:calc(var(--s)*48);object-fit:cover;border-radius:calc(var(--s)*9);flex:none}
+  .am p{font-size:calc(var(--s)*12.5);line-height:1.4;color:#CFC7B8}
+  .am b{color:var(--text)}
+
+  /* BOTTOM BAR */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(21,19,15,.94);
+       backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:calc(var(--s)*10) calc(var(--s)*14) calc(var(--s)*14)}
+  .bar .in{max-width:452px;margin:0 auto;display:flex;align-items:center;gap:calc(var(--s)*10)}
+  .bar .t{flex:1;font-size:calc(var(--s)*10.5);color:var(--muted);line-height:1.3}
+  .bar .t b{display:block;color:var(--text);font-size:calc(var(--s)*12)}
+  .bar button{border:0;cursor:pointer;border-radius:calc(var(--s)*12);padding:calc(var(--s)*13) calc(var(--s)*16);
+              background:linear-gradient(180deg,var(--gold),var(--gold2));color:#1A1509;
+              font-family:'Oswald';font-weight:700;font-size:calc(var(--s)*15);text-transform:uppercase;letter-spacing:.05em}
+
+  /* MODAL */
+  .modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal[hidden]{display:none}
+  .modal .ov{position:fixed;inset:0;background:rgba(0,0,0,.72)}
+  .modal .box{position:relative;z-index:41;background:#fff;color:#15130F;border-radius:16px;padding:26px 22px;width:100%;max-width:440px}
+  .modal h3{font-family:'Oswald';font-size:22px;text-transform:uppercase;text-align:center;line-height:1.2;margin:0 16px 8px}
+  .modal .sub{font-size:12.5px;line-height:1.45;color:#6B6355;text-align:center;margin-bottom:16px}
+  .modal .x{position:absolute;top:12px;right:14px;border:0;background:none;font-size:18px;cursor:pointer}
+  .modal label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+  .modal .fld{display:flex;align-items:center;border:1px solid #D9D2C2;border-radius:10px;background:#FAF7F1;margin-bottom:12px}
+  .modal .fld:focus-within{border-color:var(--gold2)}
+  .modal .cc{padding:0 4px 0 12px;font-size:15px}
+  .modal input{flex:1;min-width:0;height:48px;padding:10px 12px;border:0;background:none;outline:0;font-size:16px;font-family:inherit}
+  .modal .err{color:#C0392B;font-size:12.5px;margin:-6px 0 10px}
+  .modal .go{width:100%;height:52px;border:0;border-radius:12px;cursor:pointer;color:#1A1509;
+             background:linear-gradient(180deg,var(--gold),var(--gold2));font-family:'Oswald';font-size:17px;text-transform:uppercase;letter-spacing:.05em}
+  .demo{position:fixed;top:8px;left:8px;z-index:50;background:rgba(216,169,74,.9);color:#1A1509;font-size:10px;
+        font-weight:800;letter-spacing:.14em;padding:4px 9px;border-radius:999px}
+</style>
+</head>
+<body>
+<div class="demo">3-SAYT · QORAMTIR</div>
+<main class="pg">
+
+  <section class="hero">
+    <img src="./bg.jpg" alt="Serix Bochka Resort hududi kechqurun">
+    <div class="g"></div>
+    <div class="top">
+      <img src="../images/logo.png" alt="Serix Bochka Resort">
+      <span class="d">23-dekabr · 17:00</span>
+    </div>
+    <div class="txt">
+      <p class="kicker">50 ta apartament</p>
+      <h1>Oxirgi <b>50 ta xonadon</b> uchun maxsus shartlar</h1>
+    </div>
+  </section>
+
+  <div class="cd">
+    <span class="l">Efirgacha</span>
+    <span class="v" id="cd">--</span>
+  </div>
+
+  <ol class="rows">
+    <li><span class="k">Boshlang‘ich to‘lov</span><span class="v"><b>7 000 $</b></span></li>
+    <li><span class="k">Oylik to‘lov</span><span class="v"><b>650 $</b> dan</span></li>
+    <li><span class="k">Bo‘lib to‘lash</span><span class="v"><b>48 oy</b>gacha</span></li>
+  </ol>
+
+  <button class="cta go-open" type="button">Joyni band qilish →</button>
+
+  <div class="chips">
+    <div><span>01</span><b>Ro‘yxatdan o‘tish</b></div>
+    <div><span>02</span><b>Efirda shartlar</b></div>
+    <div><span>03</span><b>Xonadon tanlash</b></div>
+  </div>
+
+  <div class="bonus">
+    <span class="big">50</span>
+    <b>ta apartament qoldi</b>
+    <p>400 dan ortiq xonadon allaqachon o‘z egasini topdi. Tanlov cheklangan.</p>
+  </div>
+
+  <h2 class="h2">Qulayliklar</h2>
+  <ul class="am">
+    <li><img src="../images/c1.jpg" alt="" loading="lazy"><p><b>Infinity basseyn</b>, xovli va qishki basseynlar</p></li>
+    <li><img src="../images/c2.jpg" alt="" loading="lazy"><p><b>Sport zal, SPA, sauna</b> va karaoke</p></li>
+    <li><img src="../images/c3.jpg" alt="" loading="lazy"><p><b>Yashil hudud</b> va bolalar maydonchalari</p></li>
+    <li><img src="../images/c4.jpg" alt="" loading="lazy"><p>Restoranlarda <b>15% chegirma</b>, choyxona, do‘konlar</p></li>
+    <li><img src="../images/c5.jpg" alt="" loading="lazy"><p><b>24/7 qo‘riqlash</b> va video kuzatuv</p></li>
+    <li><img src="../images/c6.jpg" alt="" loading="lazy"><p><b>Transfer, golf-kar</b> va elektro zaryadlash</p></li>
+  </ul>
+</main>
+
+<div class="bar">
+  <div class="in">
+    <div class="t"><b>23-dekabr, 17:00</b>jonli efir</div>
+    <button class="go-open" type="button">Qatnashish</button>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="ov" id="ov"></div>
+  <div class="box">
+    <button class="x" id="x" aria-label="Yopish">✕</button>
+    <h3>Efir havolasini oling</h3>
+    <p class="sub">Ism va raqamingizni qoldiring, havola yopiq Telegram kanalga yuboriladi.</p>
+    <form id="f" novalidate>
+      <label for="name">Ismingiz</label>
+      <div class="fld"><input type="text" id="name" placeholder="Masalan: Aziz" autocomplete="name"></div>
+      <p class="err" id="nameErr" hidden>Ismingizni yozing</p>
+      <label for="phone">Telefon raqamingiz</label>
+      <div class="fld"><span class="cc">🇺🇿 +998</span><input type="tel" id="phone" inputmode="numeric" placeholder="90 123 45 67" autocomplete="tel"></div>
+      <p class="err" id="phoneErr" hidden>Telefon raqam mos emas</p>
+      <button class="go" id="go" type="submit">Davom etish</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(() => {
+  var LEAD_API = 'https://agentim-34b33180.base44.app/functions/serixLeadApi';
+  var SITE_SLUG = 'serix-bochka';
+  var VARIANT = 'v3';
+  var CHANNEL_URL = 'https://t.me/+QIapwoMe6oY5MjJi';
+
+  var modal = document.getElementById('modal');
+  var f = document.getElementById('f');
+  var nameEl = document.getElementById('name');
+  var phoneEl = document.getElementById('phone');
+  var nameErr = document.getElementById('nameErr');
+  var phoneErr = document.getElementById('phoneErr');
+  var go = document.getElementById('go');
+
+  function digits(v){
+    var t = v.replace(/\D/g,'');
+    if (t.length > 9 && t.indexOf('998') === 0) t = t.slice(3);
+    if (t.length === 10 && t.charAt(0) === '8') t = t.slice(1);
+    return t.slice(0,9);
+  }
+  function fmt(t){ return [t.slice(0,2),t.slice(2,5),t.slice(5,7),t.slice(7,9)].filter(Boolean).join(' '); }
+  function open(){ modal.hidden=false; document.body.style.overflow='hidden'; setTimeout(()=>nameEl.focus(),60); }
+  function close(){ modal.hidden=true; document.body.style.overflow=''; }
+
+  document.querySelectorAll('.go-open').forEach(b=>b.addEventListener('click',open));
+  document.getElementById('x').addEventListener('click',close);
+  document.getElementById('ov').addEventListener('click',close);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+  nameEl.addEventListener('input',()=>nameErr.hidden=true);
+  phoneEl.addEventListener('input',()=>{ phoneEl.value=fmt(digits(phoneEl.value)); phoneErr.hidden=true; });
+
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    var nm = nameEl.value.trim().replace(/\s+/g,' ');
+    if (nm.length < 2){ nameErr.hidden=false; nameEl.focus(); return; }
+    var d = digits(phoneEl.value);
+    if (d.length !== 9){ phoneErr.hidden=false; phoneEl.focus(); return; }
+    go.disabled = true; go.textContent = 'YUBORILMOQDA...';
+    var qs = new URLSearchParams(location.search);
+    var payload = {
+      slug: SITE_SLUG, name: nm, phone: '998'+d,
+      session_id: (function(){ var v=sessionStorage.getItem('sid'); if(!v){ v=Math.random().toString(36).slice(2)+Date.now().toString(36); sessionStorage.setItem('sid',v);} return v; })(),
+      variant: VARIANT,
+      utm_source: qs.get('utm_source')||'', utm_medium: qs.get('utm_medium')||'',
+      utm_campaign: qs.get('utm_campaign')||'', page: location.pathname
+    };
+    var ok = false;
+    try {
+      var r = await fetch(LEAD_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      var j = await r.json(); ok = !!(j && j.ok);
+    } catch(err){ ok = false; }
+    if (ok){ location.href = CHANNEL_URL; }
+    else {
+      go.disabled = false; go.textContent = 'DAVOM ETISH';
+      phoneErr.textContent = 'Yuborishda xatolik. Qayta urinib ko‘ring'; phoneErr.hidden = false;
+    }
+  });
+
+  var target = new Date('2026-12-23T17:00:00+05:00').getTime();
+  var el = document.getElementById('cd');
+  function pad(n){ return String(n).padStart(2,'0'); }
+  (function tick(){
+    var left = target - Date.now();
+    if (left <= 0){ el.textContent = 'BOSHlandi'; return; }
+    var d = Math.floor(left/86400000), h = Math.floor(left%86400000/3600000),
+        m = Math.floor(left%3600000/60000), s = Math.floor(left%60000/1000);
+    el.textContent = (d>0? d+' kun ' : '') + pad(h)+':'+pad(m)+':'+pad(s);
+    setTimeout(tick, 1000);
+  })();
+})();
+</script>
+</body>
+</html>
