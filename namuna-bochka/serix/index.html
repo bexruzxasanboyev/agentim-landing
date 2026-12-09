@@ -33,8 +33,10 @@
       background:rgba(255,255,255,.94);border-radius:calc(var(--s)*30);padding:calc(var(--s)*7) calc(var(--s)*14);
       font-size:calc(var(--s)*13);font-weight:600;color:#111;white-space:nowrap}
   .dt svg{width:calc(var(--s)*13);height:calc(var(--s)*13);flex:none}
-  .brand{position:absolute;top:calc(var(--s)*24);left:calc(var(--s)*18);font-family:var(--h);font-size:calc(var(--s)*21);
-         letter-spacing:.12em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5);white-space:nowrap}
+  .brand{position:absolute;top:calc(var(--s)*20);left:calc(var(--s)*16);display:inline-flex;align-items:center;
+         background:#fff;border-radius:calc(var(--s)*10);padding:calc(var(--s)*5) calc(var(--s)*10);
+         box-shadow:0 calc(var(--s)*2) calc(var(--s)*8) rgba(0,0,0,.18)}
+  .brand img{height:calc(var(--s)*26);width:auto}
   h1{position:absolute;left:0;right:0;bottom:calc(var(--s)*18);width:100%;padding:0 calc(var(--s)*10);
      font-family:var(--h);font-weight:400;font-size:calc(var(--s)*27);line-height:calc(var(--s)*27);
      text-align:center;text-transform:uppercase;color:#fff;text-shadow:0 calc(var(--s)*2) calc(var(--s)*10) rgba(0,0,0,.45)}
@@ -109,7 +111,7 @@
   <div class="top">
     <img class="hero" src="./images/hero.jpg" alt="Serix Bochka Resort majmuasi" fetchpriority="high">
     <div class="hero-shade"></div>
-    <span class="brand">SERIX BOCHKA RESORT</span>
+    <span class="brand"><img src="./images/logo.png" alt="Serix Bochka Resort"></span>
     <p class="dt">
       <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
       23-Dekabr | 17:00 da
