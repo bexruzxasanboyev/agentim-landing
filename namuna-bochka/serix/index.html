@@ -187,7 +187,13 @@
 (() => {
   var LEAD_API = 'https://agentim-34b33180.base44.app/functions/serixLeadApi';
   var SITE_SLUG = 'serix-bochka';
-  var CHANNEL_URL = '';
+  var CHANNELS = {
+    root: 'https://t.me/+aInK3ts5Ur9iNzI6',
+    a: 'https://t.me/+uZ3AJD_tk5pjYzAy',
+    b: 'https://t.me/+QIapwoMe6oY5MjJi',
+    c: 'https://t.me/+ERFMUrfazOliNDUy',
+    d: 'https://t.me/+-pYN0x3onR81OGUy'
+  };
 
   var modal = document.getElementById('registrationModal');
   var form = document.getElementById('registrationForm');
@@ -255,8 +261,7 @@
     } catch (err) { ok = false; }
 
     if (ok){
-      if (CHANNEL_URL) location.href = CHANNEL_URL;
-      else location.href = '/agentim-landing/namuna-bochka/serix/rahmat.html?v=' + encodeURIComponent(payload.variant);
+      location.href = CHANNELS[payload.variant] || CHANNELS.root;
     } else {
       submitBtn.disabled = false;
       submitBtn.querySelector('span').textContent = 'Davom etish';
