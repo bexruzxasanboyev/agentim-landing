@@ -108,6 +108,17 @@
   .modal .err{color:#C0392B;font-size:12.5px;margin:-6px 0 10px}
   .modal .go{width:100%;height:52px;border:0;border-radius:12px;cursor:pointer;color:#1A1509;
              background:linear-gradient(180deg,var(--gold),var(--gold2));font-family:'Oswald';font-size:17px;text-transform:uppercase;letter-spacing:.05em}
+  /* --- aylanuvchi badge --- */
+  .spin-badge{position:absolute;right:calc(var(--s)*16);top:calc(var(--s)*96);width:calc(var(--s)*100);height:calc(var(--s)*100);
+              z-index:3;display:grid;place-items:center}
+  .spin-badge .ring{position:absolute;inset:0;animation:spin 14s linear infinite}
+  .spin-badge .ring text{font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;fill:var(--gold)}
+  .spin-badge .mid{width:calc(var(--s)*58);height:calc(var(--s)*58);border-radius:50%;background:rgba(21,19,15,.82);
+                   border:1px solid rgba(216,169,74,.55);display:grid;place-items:center;text-align:center;line-height:1}
+  .spin-badge .mid b{font-family:'Oswald';font-size:calc(var(--s)*21);color:var(--gold)}
+  .spin-badge .mid span{font-size:calc(var(--s)*7.5);font-weight:700;letter-spacing:.1em;color:#F3EFE6;margin-top:calc(var(--s)*2)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){.spin-badge .ring{animation:none}}
   .demo{position:fixed;top:8px;left:8px;z-index:50;background:rgba(216,169,74,.9);color:#1A1509;font-size:10px;
         font-weight:800;letter-spacing:.14em;padding:4px 9px;border-radius:999px}
 </style>
@@ -122,6 +133,13 @@
     <div class="top">
       <img src="../images/logo.png" alt="Serix Bochka Resort">
       <span class="d">23-dekabr · 17:00</span>
+    </div>
+    <div class="spin-badge" aria-label="0 foiz va penyalarsiz">
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><path id="cp3" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
+        <text><textPath href="#cp3" startOffset="0">0% FOIZ VA PENYALARSIZ · 0% FOIZ VA PENYALARSIZ · </textPath></text>
+      </svg>
+      <div class="mid"><b>0%</b><span>FOIZ</span></div>
     </div>
     <div class="txt">
       <p class="kicker">50 ta apartament</p>
