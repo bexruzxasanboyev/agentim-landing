@@ -3,198 +3,157 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Serix Bochka Resort — 7 000 $ boshlang'ich to'lov | 23-dekabr 17:00</title>
+<title>Serix Bochka Resort — 48 oygacha bo'lib to'lash | 23-dekabr 17:00</title>
 <meta name="description" content="Serix Bochka Resort loyihasidan apartamentlarni boshlang'ich 7 000 $ bilan xarid qiling. 48 oygacha bo'lib to'lash. 23-dekabr, 17:00 jonli efir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --s:calc(min(100vw,480px)/390);
-    --ink:#0E1A14;
-    --green:#12684A;
-    --green2:#1B8A63;
-    --sand:#F6F1E7;
-    --line:#E2DCCD;
-    --accent:#C9A227;
+    --bg:#0B1F19;
+    --bg2:#0F2A22;
+    --mint:#5FE3B0;
+    --mint2:#2FB98A;
+    --cream:#F2F6F3;
+    --muted:#8FA8A0;
+    --line:rgba(242,246,243,.12);
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{background:#FBF8F2;color:var(--ink);font-family:'Manrope',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+  body{background:var(--bg);color:var(--cream);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;overflow-x:hidden}
   img{display:block}
   ol,ul{list-style:none}
-  .pg{max-width:480px;margin:0 auto;background:#FBF8F2;padding-bottom:calc(var(--s)*110)}
+  .pg{max-width:480px;margin:0 auto;padding-bottom:calc(var(--s)*100)}
 
-  /* ---------- TOP BAR ---------- */
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*8);
-       padding:calc(var(--s)*14) calc(var(--s)*18)}
-  .bar img{height:calc(var(--s)*22);width:auto}
-  .bar .date{display:flex;align-items:center;gap:calc(var(--s)*6);font-size:calc(var(--s)*11.5);font-weight:700;
-             letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+  /* HEADER */
+  .hd{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--s)*14) calc(var(--s)*18)}
+  .hd img{width:calc(var(--s)*100);height:auto;background:#fff;border-radius:calc(var(--s)*8);padding:calc(var(--s)*5) calc(var(--s)*7)}
+  .hd .d{font-family:'Montserrat';font-weight:700;font-size:calc(var(--s)*11);letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
 
-  /* ---------- HERO ---------- */
-  .hero{position:relative;margin:0 calc(var(--s)*18);border-radius:calc(var(--s)*22);overflow:hidden}
-  .hero img{width:100%;height:calc(var(--s)*300);object-fit:cover}
-  .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,18,.05) 40%,rgba(6,26,18,.86) 100%)}
-  .hero .cap{position:absolute;left:calc(var(--s)*18);right:calc(var(--s)*18);bottom:calc(var(--s)*18);color:#fff}
-  .hero .cap .kick{font-size:calc(var(--s)*11);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8FE0BE}
-  .hero .cap h1{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:calc(var(--s)*27);line-height:1.18;margin-top:calc(var(--s)*8)}
-  .hero .cap h1 em{font-style:normal;color:#FFD86B}
+  /* HERO CARD */
+  .card{position:relative;margin:0 calc(var(--s)*18);border-radius:calc(var(--s)*24);overflow:hidden;border:1px solid var(--line)}
+  .card img{width:100%;height:calc(var(--s)*330);object-fit:cover}
+  .card .g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,25,.15) 30%,rgba(11,31,25,.92) 100%)}
+  .card .t{position:absolute;left:calc(var(--s)*18);right:calc(var(--s)*18);bottom:calc(var(--s)*18)}
+  .card .t .big{font-family:'Montserrat';font-weight:800;font-size:calc(var(--s)*44);line-height:.95;color:var(--mint)}
+  .card .t .big small{font-size:calc(var(--s)*16);font-weight:700;color:var(--cream);margin-left:calc(var(--s)*6)}
+  .card .t h1{font-family:'Montserrat';font-weight:700;font-size:calc(var(--s)*20);line-height:1.25;margin-top:calc(var(--s)*8)}
 
-  /* ---------- TIMER ---------- */
-  .cd{display:flex;align-items:center;justify-content:center;gap:calc(var(--s)*10);
-      margin:calc(var(--s)*16) calc(var(--s)*18) 0;padding:calc(var(--s)*11) calc(var(--s)*14);
-      background:#0E1A14;border-radius:calc(var(--s)*14);color:#fff}
-  .cd .lbl{font-size:calc(var(--s)*11);letter-spacing:.12em;text-transform:uppercase;color:#8FA79B}
-  .cd .val{font-family:'Manrope';font-weight:800;font-size:calc(var(--s)*17);letter-spacing:.04em;color:#8FE0BE}
+  /* OFFER BARS */
+  .bars{margin:calc(var(--s)*18) calc(var(--s)*18) 0;display:grid;gap:calc(var(--s)*8)}
+  .bars li{display:flex;align-items:center;justify-content:space-between;
+           background:var(--bg2);border:1px solid var(--line);border-radius:calc(var(--s)*13);
+           padding:calc(var(--s)*12) calc(var(--s)*14)}
+  .bars span{font-size:calc(var(--s)*12.5);color:var(--muted)}
+  .bars b{font-family:'Montserrat';font-weight:700;font-size:calc(var(--s)*16);color:var(--cream)}
+  .bars b i{font-style:normal;color:var(--mint)}
 
-  /* ---------- OFFER PILLS ---------- */
-  .pills{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--s)*8);margin:calc(var(--s)*16) calc(var(--s)*18) 0}
-  .pills div{background:#fff;border:1px solid var(--line);border-radius:calc(var(--s)*14);padding:calc(var(--s)*11) calc(var(--s)*12)}
-  .pills b{display:block;font-size:calc(var(--s)*16);font-weight:800;color:var(--green)}
-  .pills span{display:block;font-size:calc(var(--s)*11);color:#6B7A72;margin-top:calc(var(--s)*3)}
-  .pills .wide{grid-column:1 / -1}
-
-  /* ---------- CTA ---------- */
+  /* CTA */
   .cta{display:flex;align-items:center;justify-content:center;gap:calc(var(--s)*8);
-       width:calc(100% - calc(var(--s)*36));height:calc(var(--s)*56);margin:calc(var(--s)*16) auto 0;
-       border:0;border-radius:calc(var(--s)*16);cursor:pointer;
-       background:linear-gradient(180deg,var(--green2),var(--green));
-       color:#fff;font-family:'Manrope';font-weight:800;font-size:calc(var(--s)*15);letter-spacing:.02em;
-       box-shadow:0 calc(var(--s)*10) calc(var(--s)*22) rgba(18,104,74,.28)}
-  .cta small{font-weight:600;font-size:calc(var(--s)*12);opacity:.85}
+       width:calc(100% - calc(var(--s)*36));height:calc(var(--s)*56);margin:calc(var(--s)*18) auto 0;border:0;cursor:pointer;
+       border-radius:calc(var(--s)*15);background:linear-gradient(180deg,var(--mint),var(--mint2));color:#07231A;
+       font-family:'Montserrat';font-weight:800;font-size:calc(var(--s)*15);letter-spacing:.01em;
+       box-shadow:0 calc(var(--s)*12) calc(var(--s)*26) rgba(95,227,176,.22)}
 
-  /* ---------- SECTION ---------- */
-  .sec{margin-top:calc(var(--s)*28)}
-  .sec .head{display:flex;align-items:baseline;justify-content:space-between;padding:0 calc(var(--s)*18)}
-  .sec h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:calc(var(--s)*23);line-height:1.2}
-  .sec .head span{font-size:calc(var(--s)*11);letter-spacing:.14em;text-transform:uppercase;color:#8A968F}
+  /* TIMELINE */
+  .h2{font-family:'Montserrat';font-weight:800;font-size:calc(var(--s)*20);margin:calc(var(--s)*30) calc(var(--s)*18) calc(var(--s)*4)}
+  .h2 span{display:block;font-family:'Inter';font-weight:500;font-size:calc(var(--s)*11.5);color:var(--muted);margin-top:calc(var(--s)*4)}
+  .tl{margin:calc(var(--s)*12) calc(var(--s)*18) 0;position:relative;padding-left:calc(var(--s)*30)}
+  .tl:before{content:'';position:absolute;left:calc(var(--s)*9);top:calc(var(--s)*8);bottom:calc(var(--s)*14);width:1px;background:var(--line)}
+  .tl li{position:relative;padding-bottom:calc(var(--s)*18)}
+  .tl li:last-child{padding-bottom:0}
+  .tl .dot{position:absolute;left:calc(var(--s)*-30);top:calc(var(--s)*2);width:calc(var(--s)*19);height:calc(var(--s)*19);
+           border-radius:50%;background:var(--bg);border:1px solid var(--mint);color:var(--mint);
+           display:grid;place-items:center;font-family:'Montserrat';font-weight:700;font-size:calc(var(--s)*9.5)}
+  .tl b{display:block;font-family:'Montserrat';font-weight:700;font-size:calc(var(--s)*14)}
+  .tl p{font-size:calc(var(--s)*12.5);line-height:1.45;color:var(--muted);margin-top:calc(var(--s)*3)}
 
-  /* ---------- STEPS 01-02-03 ---------- */
-  .steps{margin:calc(var(--s)*12) calc(var(--s)*18) 0}
-  .steps li{display:flex;gap:calc(var(--s)*12);padding:calc(var(--s)*13) 0;border-bottom:1px solid var(--line)}
-  .steps li:last-child{border-bottom:0}
-  .steps .n{flex:none;width:calc(var(--s)*34);height:calc(var(--s)*34);border-radius:50%;
-           background:var(--sand);border:1px solid var(--line);color:var(--green);
-           display:grid;place-items:center;font-weight:800;font-size:calc(var(--s)*13)}
-  .steps b{display:block;font-size:calc(var(--s)*14.5);font-weight:800}
-  .steps p{font-size:calc(var(--s)*12.5);line-height:1.45;color:#5C6B63;margin-top:calc(var(--s)*3)}
+  /* AMENITY GRID */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--s)*9);margin:calc(var(--s)*12) calc(var(--s)*18) 0}
+  .grid figure{position:relative;border-radius:calc(var(--s)*14);overflow:hidden;border:1px solid var(--line)}
+  .grid img{width:100%;height:calc(var(--s)*112);object-fit:cover}
+  .grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:calc(var(--s)*22) calc(var(--s)*9) calc(var(--s)*9);
+                   font-size:calc(var(--s)*10.5);line-height:1.3;
+                   background:linear-gradient(180deg,rgba(11,31,25,0),rgba(11,31,25,.94))}
+  .grid b{color:var(--mint)}
 
-  /* ---------- BONUS ---------- */
-  .bonus{margin:calc(var(--s)*22) calc(var(--s)*18) 0;border-radius:calc(var(--s)*18);
-         background:linear-gradient(135deg,#12684A,#0B3F2C);color:#fff;padding:calc(var(--s)*16);
-         display:flex;align-items:center;gap:calc(var(--s)*12)}
-  .bonus .num{font-family:'Playfair Display',Georgia,serif;font-size:calc(var(--s)*34);line-height:1;color:#FFD86B}
-  .bonus b{display:block;font-size:calc(var(--s)*14);font-weight:800}
-  .bonus span{display:block;font-size:calc(var(--s)*12);color:#BFD8CC;margin-top:calc(var(--s)*3);line-height:1.4}
+  /* BOTTOM */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(11,31,25,.95);backdrop-filter:blur(10px);
+       border-top:1px solid var(--line);padding:calc(var(--s)*10) calc(var(--s)*14) calc(var(--s)*14)}
+  .bar .in{max-width:452px;margin:0 auto;display:flex;align-items:center;gap:calc(var(--s)*10)}
+  .bar .t{flex:1;font-size:calc(var(--s)*10.5);color:var(--muted);line-height:1.3}
+  .bar .t b{display:block;color:var(--cream);font-size:calc(var(--s)*12);font-family:'Montserrat'}
+  .bar button{border:0;cursor:pointer;border-radius:calc(var(--s)*12);padding:calc(var(--s)*13) calc(var(--s)*15);
+              background:linear-gradient(180deg,var(--mint),var(--mint2));color:#07231A;
+              font-family:'Montserrat';font-weight:800;font-size:calc(var(--s)*13)}
 
-  /* ---------- AMENITY GRID ---------- */
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--s)*10);margin:calc(var(--s)*12) calc(var(--s)*18) 0}
-  .grid figure{background:#fff;border:1px solid var(--line);border-radius:calc(var(--s)*14);overflow:hidden}
-  .grid img{width:100%;height:calc(var(--s)*104);object-fit:cover}
-  .grid figcaption{padding:calc(var(--s)*9) calc(var(--s)*10);font-size:calc(var(--s)*11.5);line-height:1.35;color:#4A5A52}
-  .grid b{color:var(--ink)}
-
-  /* ---------- STICKY CTA ---------- */
-  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:calc(var(--s)*10) calc(var(--s)*14) calc(var(--s)*14);
-          background:rgba(251,248,242,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
-  .sticky .in{max-width:452px;margin:0 auto;display:flex;align-items:center;gap:calc(var(--s)*10)}
-  .sticky .txt{flex:1;font-size:calc(var(--s)*11);line-height:1.3;color:#5C6B63}
-  .sticky .txt b{display:block;color:var(--ink);font-size:calc(var(--s)*12.5)}
-  .sticky button{border:0;border-radius:calc(var(--s)*13);padding:calc(var(--s)*13) calc(var(--s)*16);
-                 background:linear-gradient(180deg,var(--green2),var(--green));color:#fff;
-                 font-family:'Manrope';font-weight:800;font-size:calc(var(--s)*13);cursor:pointer;white-space:nowrap}
-
-  /* ---------- MODAL ---------- */
+  /* MODAL */
   .modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}
   .modal[hidden]{display:none}
-  .modal .ov{position:fixed;inset:0;background:rgba(9,26,19,.6)}
-  .modal .box{position:relative;z-index:41;background:#fff;border-radius:18px;padding:26px 22px;
-              width:100%;max-width:440px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-  .modal h3{font-family:'Playfair Display',Georgia,serif;font-size:21px;line-height:1.25;text-align:center;margin:0 18px 8px}
-  .modal .sub{font-size:12.5px;line-height:1.45;color:#6B7A72;text-align:center;margin-bottom:18px}
+  .modal .ov{position:fixed;inset:0;background:rgba(3,14,11,.78)}
+  .modal .box{position:relative;z-index:41;background:#fff;color:#0B1F19;border-radius:18px;padding:26px 22px;width:100%;max-width:440px}
+  .modal h3{font-family:'Montserrat';font-weight:800;font-size:20px;line-height:1.25;text-align:center;margin:0 16px 8px}
+  .modal .sub{font-size:12.5px;line-height:1.45;color:#5E6F69;text-align:center;margin-bottom:16px}
   .modal .x{position:absolute;top:12px;right:14px;border:0;background:none;font-size:18px;cursor:pointer}
-  .modal label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
-  .modal .fld{display:flex;align-items:center;border:1px solid #D7D2C6;border-radius:10px;background:#FBF9F5;margin-bottom:12px}
-  .modal .fld:focus-within{border-color:var(--green)}
+  .modal label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  .modal .fld{display:flex;align-items:center;border:1px solid #CFD9D4;border-radius:10px;background:#F5F9F7;margin-bottom:12px}
+  .modal .fld:focus-within{border-color:var(--mint2)}
   .modal .cc{padding:0 4px 0 12px;font-size:15px}
   .modal input{flex:1;min-width:0;height:48px;padding:10px 12px;border:0;background:none;outline:0;font-size:16px;font-family:inherit}
   .modal .err{color:#C0392B;font-size:12.5px;margin:-6px 0 10px}
-  .modal .go{width:100%;height:52px;border:0;border-radius:12px;cursor:pointer;color:#fff;
-             background:linear-gradient(180deg,var(--green2),var(--green));font-weight:800;font-size:15px}
-  .demo{position:fixed;top:8px;left:8px;z-index:50;background:rgba(14,26,20,.7);color:#fff;font-size:10px;
+  .modal .go{width:100%;height:52px;border:0;border-radius:12px;cursor:pointer;color:#07231A;
+             background:linear-gradient(180deg,var(--mint),var(--mint2));font-family:'Montserrat';font-weight:800;font-size:15px}
+  .demo{position:fixed;top:8px;left:8px;z-index:50;background:rgba(95,227,176,.92);color:#07231A;font-size:10px;
         font-weight:800;letter-spacing:.14em;padding:4px 9px;border-radius:999px}
 </style>
 </head>
 <body>
-<div class="demo">DIZAYN 5 · YANGI</div>
+<div class="demo">5-SAYT · YASHIL</div>
 <main class="pg">
 
-  <div class="bar">
-    <img src="./images/logo.png" alt="Serix Bochka Resort">
-    <p class="date">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#12684A" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
-      23-dekabr · 17:00
-    </p>
+  <div class="hd">
+    <img src="../images/logo.png" alt="Serix Bochka Resort">
+    <span class="d">23-dekabr · 17:00</span>
   </div>
 
-  <section class="hero">
-    <img src="./images/hero.jpg" alt="Serix Bochka Resort hududi">
-    <div class="veil"></div>
-    <div class="cap">
-      <p class="kick">Serix Bochka Resort</p>
-      <h1>Boshlang‘ich <em>7 000 $</em> bilan apartament xarid qiling</h1>
+  <section class="card">
+    <img src="./bg.jpg" alt="Serix Bochka Resort kechki ko‘rinish">
+    <div class="g"></div>
+    <div class="t">
+      <p class="big">48 <small>oygacha</small></p>
+      <h1>“Serix Bochka Resort” loyihasidan apartamentlarni boshlang‘ich 7 000 $ bilan xarid qilishingiz mumkin</h1>
     </div>
   </section>
 
-  <div class="cd">
-    <span class="lbl">Efirgacha</span>
-    <span class="val" id="cd">--:--:--</span>
+  <ul class="bars">
+    <li><span>Boshlang‘ich to‘lov</span><b>7 000 <i>$</i></b></li>
+    <li><span>Oylik to‘lov</span><b>650 <i>$</i> dan</b></li>
+    <li><span>Muddat</span><b>48 <i>oy</i></b></li>
+  </ul>
+
+  <button class="cta go-open" type="button">Efirga qo‘shilish →</button>
+
+  <h2 class="h2">Uch qadam<span>Efirga qadar hammasi tayyor bo‘ladi</span></h2>
+  <ol class="tl">
+    <li><span class="dot">1</span><b>Ro‘yxatdan o‘tasiz</b><p>Ism va telefon qoldirasiz, havola yopiq kanalga keladi.</p></li>
+    <li><span class="dot">2</span><b>Shartlarni ko‘rasiz</b><p>23-dekabr, 17:00 — to‘lov grafigi va aksiyalar efirda.</p></li>
+    <li><span class="dot">3</span><b>Xonadonni tanlaysiz</b><p>7 000 $ boshlang‘ich to‘lov, qolgani 48 oygacha.</p></li>
+  </ol>
+
+  <h2 class="h2">Loyiha qulayliklari<span>50 ta apartament qoldi</span></h2>
+  <div class="grid">
+    <figure><img src="../images/c1.jpg" alt="Basseyn" loading="lazy"><figcaption><b>Infinity basseyn</b> va qishki basseynlar</figcaption></figure>
+    <figure><img src="../images/c2.jpg" alt="Sport zal" loading="lazy"><figcaption><b>Sport zal, SPA</b>, sauna, karaoke</figcaption></figure>
+    <figure><img src="../images/c3.jpg" alt="Hudud" loading="lazy"><figcaption><b>Yashil hudud</b> va bolalar maydonchasi</figcaption></figure>
+    <figure><img src="../images/c4.jpg" alt="Restoran" loading="lazy"><figcaption>Restoranda <b>15% chegirma</b>, do‘konlar</figcaption></figure>
+    <figure><img src="../images/c5.jpg" alt="Bino" loading="lazy"><figcaption><b>24/7 qo‘riqlash</b> va video kuzatuv</figcaption></figure>
+    <figure><img src="../images/c6.jpg" alt="Xizmat" loading="lazy"><figcaption><b>Transfer, golf-kar</b>, elektro zaryad</figcaption></figure>
   </div>
-
-  <div class="pills">
-    <div><b>7 000 $</b><span>boshlang‘ich to‘lov</span></div>
-    <div><b>650 $ dan</b><span>oylik to‘lov</span></div>
-    <div class="wide"><b>48 oygacha</b><span>qolgan summani bo‘lib to‘lash</span></div>
-  </div>
-
-  <button class="cta go-open" type="button">Efirga bepul qatnashish <small>→</small></button>
-
-  <section class="sec">
-    <div class="head"><h2>Qanday ishlaydi</h2><span>3 qadam</span></div>
-    <ol class="steps">
-      <li><span class="n">01</span><div><b>Ro‘yxatdan o‘tasiz</b><p>Ism va telefon qoldirasiz, efir havolasi yopiq kanalga keladi.</p></div></li>
-      <li><span class="n">02</span><div><b>Efirda shartlarni ko‘rasiz</b><p>23-dekabr, 17:00 — xonadon tanlovi, to‘lov grafigi va aksiyalar.</p></div></li>
-      <li><span class="n">03</span><div><b>Xonadonni band qilasiz</b><p>7 000 $ boshlang‘ich to‘lov bilan shartnoma, qolgani 48 oygacha.</p></div></li>
-    </ol>
-  </section>
-
-  <div class="bonus">
-    <span class="num">50</span>
-    <div>
-      <b>ta apartament qoldi</b>
-      <span>400 dan ortiq xonadon allaqachon o‘z egasini topdi</span>
-    </div>
-  </div>
-
-  <section class="sec">
-    <div class="head"><h2>Loyiha qulayliklari</h2><span>6 ta</span></div>
-    <div class="grid">
-      <figure><img src="./images/c1.jpg" alt="Infinity basseyn" loading="lazy"><figcaption><b>Infinity basseyn</b>, xovli va qishki basseynlar</figcaption></figure>
-      <figure><img src="./images/c2.jpg" alt="Sport zal" loading="lazy"><figcaption><b>Sport zal, SPA, sauna</b> va karaoke</figcaption></figure>
-      <figure><img src="./images/c3.jpg" alt="Yashil hudud" loading="lazy"><figcaption><b>Yashil hudud</b> va bolalar maydonchalari</figcaption></figure>
-      <figure><img src="./images/c4.jpg" alt="Restoran" loading="lazy"><figcaption>Restoranlarda <b>15% chegirma</b>, choyxona, do‘konlar</figcaption></figure>
-      <figure><img src="./images/c5.jpg" alt="Bino" loading="lazy"><figcaption><b>24/7 qo‘riqlash</b> va video kuzatuv</figcaption></figure>
-      <figure><img src="./images/c6.jpg" alt="Xizmatlar" loading="lazy"><figcaption><b>Transfer, golf-kar</b> va elektro zaryadlash</figcaption></figure>
-    </div>
-  </section>
-
-  <button class="cta go-open" type="button" style="margin-top:calc(var(--s)*24)">Joyni band qilish <small>→</small></button>
 </main>
 
-<div class="sticky">
+<div class="bar">
   <div class="in">
-    <div class="txt"><b>50 ta apartament</b>23-dekabr, 17:00 efir</div>
+    <div class="t"><b>50 ta apartament</b>23-dekabr, 17:00</div>
     <button class="go-open" type="button">Qatnashish</button>
   </div>
 </div>
@@ -203,7 +162,7 @@
   <div class="ov" id="ov"></div>
   <div class="box">
     <button class="x" id="x" aria-label="Yopish">✕</button>
-    <h3>Efirdagi maxsus shartlarni o‘tkazib yubormang</h3>
+    <h3>Efir havolasini oling</h3>
     <p class="sub">Ism va raqamingizni qoldiring — havola yopiq Telegram kanalga yuboriladi.</p>
     <form id="f" novalidate>
       <label for="name">Ismingiz</label>
@@ -221,7 +180,7 @@
 (() => {
   var LEAD_API = 'https://agentim-34b33180.base44.app/functions/serixLeadApi';
   var SITE_SLUG = 'serix-bochka';
-  var VARIANT = 'd2';
+  var VARIANT = 'v5';
   var CHANNEL_URL = 'https://t.me/+-pYN0x3onR81OGUy';
 
   var modal = document.getElementById('modal');
@@ -255,7 +214,6 @@
     if (nm.length < 2){ nameErr.hidden=false; nameEl.focus(); return; }
     var d = digits(phoneEl.value);
     if (d.length !== 9){ phoneErr.hidden=false; phoneEl.focus(); return; }
-
     go.disabled = true; go.textContent = 'Yuborilmoqda...';
     var qs = new URLSearchParams(location.search);
     var payload = {
@@ -270,30 +228,12 @@
       var r = await fetch(LEAD_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
       var j = await r.json(); ok = !!(j && j.ok);
     } catch(err){ ok = false; }
-    if (ok){
-      if (CHANNEL_URL) location.href = CHANNEL_URL;
-      else location.href = './rahmat.html';
-    } else {
+    if (ok){ location.href = CHANNEL_URL; }
+    else {
       go.disabled = false; go.textContent = 'Davom etish';
-      phoneErr.textContent = 'Yuborishda xatolik. Qayta urinib ko‘ring';
-      phoneErr.hidden = false;
+      phoneErr.textContent = 'Yuborishda xatolik. Qayta urinib ko‘ring'; phoneErr.hidden = false;
     }
   });
-
-  // real countdown to 23-dekabr 2026, 17:00 Tashkent (+05:00)
-  var target = new Date('2026-12-23T17:00:00+05:00').getTime();
-  var el = document.getElementById('cd');
-  function pad(n){ return String(n).padStart(2,'0'); }
-  (function tick(){
-    var left = target - Date.now();
-    if (left <= 0){ el.textContent = '00:00:00'; return; }
-    var d = Math.floor(left/86400000);
-    var h = Math.floor(left%86400000/3600000);
-    var m = Math.floor(left%3600000/60000);
-    var s = Math.floor(left%60000/1000);
-    el.textContent = (d>0 ? d+' kun ' : '') + pad(h)+':'+pad(m)+':'+pad(s);
-    setTimeout(tick, 1000);
-  })();
 })();
 </script>
 </body>
