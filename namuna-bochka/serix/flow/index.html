@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serix Bochka Resort — 23-dekabr, 17:00 | Bepul qatnashish</title>
+<meta name="description" content="Serix Bochka Resort onlayn taqdimoti. 50 ta apartament, 7 000 $ boshlang'ich to'lov, 48 oygacha. 23-dekabr, 17:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--s:calc(min(100vw,480px)/390);--ink:#0F1A15;--brand:#0E7A54;--brand2:#0A5C3F;--line:#E2DBCB}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#FBF8F1;color:var(--ink);font-family:'Manrope',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  img{display:block}
+  .pg{max-width:480px;margin:0 auto;padding:calc(var(--s)*14) calc(var(--s)*16) calc(var(--s)*28)}
+  .logo{height:calc(var(--s)*26);width:auto;margin:0 auto calc(var(--s)*16)}
+  .kick{text-align:center;font-size:calc(var(--s)*11.5);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+  .cd{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--s)*8);margin:calc(var(--s)*12) 0 0}
+  .cd div{background:#fff;border:1px solid var(--line);border-radius:calc(var(--s)*12);padding:calc(var(--s)*10) 0;text-align:center}
+  .cd b{display:block;font-size:calc(var(--s)*24);font-weight:800;line-height:1;color:var(--ink)}
+  .cd span{display:block;font-size:calc(var(--s)*9.5);color:#6C7A72;margin-top:calc(var(--s)*4);text-transform:uppercase;letter-spacing:.06em}
+  .vq{text-align:center;font-size:calc(var(--s)*12);font-weight:700;color:#6C7A72;margin-top:calc(var(--s)*8)}
+  .hero{position:relative;margin:calc(var(--s)*14) 0 0;border-radius:calc(var(--s)*16);overflow:hidden}
+  .hero img{width:100%;height:calc(var(--s)*212);object-fit:cover}
+  .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,18,.05) 40%,rgba(6,26,18,.78))}
+  .hero .t{position:absolute;left:calc(var(--s)*13);right:calc(var(--s)*13);bottom:calc(var(--s)*12);color:#fff;z-index:2}
+  .hero h1{font-size:calc(var(--s)*19);line-height:1.2;font-weight:800}
+  .hero h1 em{font-style:normal;color:#FFD978}
+  form{margin-top:calc(var(--s)*14)}
+  label{display:block;font-size:calc(var(--s)*12);font-weight:700;margin-bottom:calc(var(--s)*5)}
+  .fld{display:flex;align-items:center;border:1px solid var(--line);border-radius:calc(var(--s)*12);background:#fff;margin-bottom:calc(var(--s)*10)}
+  .fld:focus-within{border-color:var(--brand)}
+  .cc{padding:0 4px 0 12px;font-size:calc(var(--s)*14)}
+  input{flex:1;min-width:0;height:calc(var(--s)*48);padding:0 12px;border:0;background:none;outline:0;font-size:calc(var(--s)*16);font-family:inherit;color:var(--ink)}
+  .err{color:#C0392B;font-size:calc(var(--s)*12);margin:calc(var(--s)*-6) 0 calc(var(--s)*8)}
+  .go{width:100%;height:calc(var(--s)*54);border:0;border-radius:calc(var(--s)*14);cursor:pointer;color:#fff;
+      background:linear-gradient(180deg,var(--brand),var(--brand2));font-family:'Manrope';font-weight:800;font-size:calc(var(--s)*15);
+      box-shadow:0 calc(var(--s)*8) calc(var(--s)*18) rgba(14,122,84,.24)}
+  .go[disabled]{opacity:.7}
+  .mini{display:flex;justify-content:center;gap:calc(var(--s)*14);margin-top:calc(var(--s)*12)}
+  .mini span{font-size:calc(var(--s)*11);color:#6C7A72}
+  .mini b{color:var(--ink)}
+</style>
+</head>
+<body>
+<main class="pg">
+  <img class="logo" src="../../images/logo.png" alt="Serix Bochka Resort">
+  <p class="kick">Onlayn taqdimot boshlanishiga</p>
+
+  <div class="cd" id="cd" data-end="2026-12-23T17:00:00+05:00">
+    <div><b>00</b><span>kun</span></div>
+    <div><b>00</b><span>soat</span></div>
+    <div><b>00</b><span>daqiqa</span></div>
+  </div>
+  <p class="vq">vaqt qoldi!</p>
+
+  <section class="hero">
+    <img src="../../images/hero.jpg" alt="Serix Bochka Resort">
+    <div class="t"><h1>Bepul qatnashing va <em>7 000 $</em> dan boshlab apartament tanlang</h1></div>
+  </section>
+
+  <form id="f" novalidate>
+    <label for="name">Ismingiz</label>
+    <div class="fld"><input type="text" id="name" placeholder="Masalan: Aziz" autocomplete="name"></div>
+    <p class="err" id="nameErr" hidden>Ismingizni yozing</p>
+    <label for="phone">Telefon raqamingiz</label>
+    <div class="fld"><span class="cc">🇺🇿 +998</span><input type="tel" id="phone" inputmode="numeric" placeholder="90 123 45 67" autocomplete="tel"></div>
+    <p class="err" id="phoneErr" hidden>Telefon raqam mos emas</p>
+    <button class="go" id="go" type="submit">Bepul qatnashish</button>
+  </form>
+
+  <div class="mini">
+    <span><b>50</b> ta apartament</span>
+    <span><b>48</b> oygacha</span>
+    <span><b>0%</b> foiz</span>
+  </div>
+</main>
+
+<script src="flow.js" data-id="1836850410570420" data-variant="root"></script>
+<script>
+(function () {
+  var nameEl = document.getElementById('name'), phoneEl = document.getElementById('phone');
+  var nameErr = document.getElementById('nameErr'), phoneErr = document.getElementById('phoneErr');
+  var go = document.getElementById('go');
+
+  BK.timer(document.getElementById('cd'));
+
+  nameEl.addEventListener('input', function () { nameErr.hidden = true; });
+  phoneEl.addEventListener('input', function () { phoneEl.value = BK.fmt(BK.digits(phoneEl.value)); phoneErr.hidden = true; });
+
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nm = nameEl.value.trim().replace(/\s+/g, ' ');
+    if (nm.length < 2) { nameErr.hidden = false; nameEl.focus(); return; }
+    var d = BK.digits(phoneEl.value);
+    if (d.length !== 9) { phoneErr.hidden = false; phoneEl.focus(); return; }
+
+    go.disabled = true; go.textContent = 'YUBORILMOQDA...';
+    BK.track('Lead', { content_name: 'bochka-' + BK.variant });
+    BK.send({ name: nm, phone: d }).then(function (ok) {
+      if (ok) { location.href = 'loto.html'; }
+      else {
+        go.disabled = false; go.textContent = 'Bepul qatnashish';
+        phoneErr.textContent = 'Yuborishda xatolik. Qayta urinib ko‘ring'; phoneErr.hidden = false;
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
