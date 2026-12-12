@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omad g‘ildiragi — Serix Bochka Resort</title>
+<meta name="description" content="Omad g'ildiragini aylantiring va sovg'angizni oling. Serix Bochka Resort onlayn taqdimoti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--s:calc(min(100vw,480px)/390);--ink:#0F1A15;--brand:#0E7A54;--brand2:#0A5C3F;--line:#E2DBCB;--gold:#E0A93B}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#FBF8F1;color:var(--ink);font-family:'Manrope',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  img{display:block}
+  .pg{max-width:480px;margin:0 auto;padding:calc(var(--s)*16)}
+  .logo{height:calc(var(--s)*24);width:auto;margin:0 auto calc(var(--s)*14)}
+  h1{font-size:calc(var(--s)*22);line-height:1.2;font-weight:800;text-align:center}
+  .sub{font-size:calc(var(--s)*12.5);line-height:1.45;color:#5E6C64;text-align:center;margin-top:calc(var(--s)*7)}
+
+  .wheelwrap{position:relative;width:calc(var(--s)*300);height:calc(var(--s)*300);margin:calc(var(--s)*18) auto 0}
+  .wheel{position:absolute;inset:0;border-radius:50%;border:calc(var(--s)*6) solid #fff;
+         box-shadow:0 calc(var(--s)*10) calc(var(--s)*26) rgba(15,26,21,.16);
+         transition:transform 4.6s cubic-bezier(.17,.67,.16,1);
+         background:conic-gradient(
+            #0E7A54 0deg 60deg,
+            #F4EFE4 60deg 120deg,
+            #E0A93B 120deg 180deg,
+            #0A5C3F 180deg 240deg,
+            #F4EFE4 240deg 300deg,
+            #178A61 300deg 360deg)}
+  .wheel .lbl{position:absolute;left:50%;top:50%;width:50%;height:50%;transform-origin:0 0;
+              display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .wheel .lbl span{font-size:calc(var(--s)*10.5);font-weight:800;line-height:1.15;text-align:center;
+                   width:calc(var(--s)*74);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .wheel .lbl.light span{color:#0F1A15;text-shadow:none}
+  .pin{position:absolute;left:50%;top:calc(var(--s)*-10);transform:translateX(-50%);width:0;height:0;
+       border-left:calc(var(--s)*9) solid transparent;border-right:calc(var(--s)*9) solid transparent;
+       border-top:calc(var(--s)*16) solid #C0392B;z-index:3}
+  .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(var(--s)*56);height:calc(var(--s)*56);
+       border-radius:50%;background:#fff;box-shadow:0 calc(var(--s)*3) calc(var(--s)*10) rgba(0,0,0,.18);
+       display:grid;place-items:center;font-size:calc(var(--s)*9);font-weight:800;color:var(--brand);text-align:center;line-height:1.1}
+
+  .spin{display:block;width:calc(100% - calc(var(--s)*20));height:calc(var(--s)*54);margin:calc(var(--s)*20) auto 0;border:0;cursor:pointer;
+        border-radius:calc(var(--s)*14);color:#fff;background:linear-gradient(180deg,var(--brand),var(--brand2));
+        font-family:'Manrope';font-weight:800;font-size:calc(var(--s)*15);box-shadow:0 calc(var(--s)*8) calc(var(--s)*18) rgba(14,122,84,.24)}
+  .spin[disabled]{opacity:.65}
+  .next{display:none;width:calc(100% - calc(var(--s)*20));height:calc(var(--s)*54);margin:calc(var(--s)*12) auto 0;border:0;cursor:pointer;
+        border-radius:calc(var(--s)*14);color:#0F1A15;background:linear-gradient(180deg,#F2CB6B,#E0A93B);
+        font-family:'Manrope';font-weight:800;font-size:calc(var(--s)*15)}
+  .next.on{display:block}
+  .prize{margin:calc(var(--s)*16) calc(var(--s)*4) 0;text-align:center;font-size:calc(var(--s)*14);font-weight:800;
+         color:var(--brand);opacity:0;transition:opacity .35s}
+  .prize.on{opacity:1}
+  .note{font-size:calc(var(--s)*10.5);color:#8A968F;text-align:center;margin-top:calc(var(--s)*14);line-height:1.4}
+</style>
+</head>
+<body>
+<main class="pg">
+  <img class="logo" src="../../images/logo.png" alt="Serix Bochka Resort">
+  <h1>Omad g‘ildiragini aylantiring</h1>
+  <p class="sub">Sovg‘angizni oling — u taqdimotda hisobga olinadi.</p>
+
+  <div class="wheelwrap">
+    <div class="pin"></div>
+    <div class="wheel" id="wheel">
+      <div class="lbl" style="transform:rotate(30deg)"><span>10% chegirma</span></div>
+      <div class="lbl light" style="transform:rotate(90deg)"><span>1 oy to‘lov sovg‘a</span></div>
+      <div class="lbl" style="transform:rotate(150deg)"><span>Konditsioner</span></div>
+      <div class="lbl" style="transform:rotate(210deg)"><span>5% chegirma</span></div>
+      <div class="lbl light" style="transform:rotate(270deg)"><span>Parking joy</span></div>
+      <div class="lbl" style="transform:rotate(330deg)"><span>Dizayn loyiha</span></div>
+    </div>
+    <div class="hub">AYLANTIRISH</div>
+  </div>
+
+  <button class="spin" id="spin" type="button">G‘ildirakni aylantirish</button>
+  <p class="prize" id="prize"></p>
+  <button class="next" id="next" type="button">Davom etish →</button>
+  <p class="note">Sovg‘a faqat taqdimotda qatnashganlarga beriladi.</p>
+</main>
+
+<script src="flow.js" data-id="1836850410570420" data-variant="root"></script>
+<script>
+(function () {
+  var PRIZES = [
+    { text: '10% chegirma', mid: 30 },
+    { text: '1 oy to‘lov sovg‘a', mid: 90 },
+    { text: 'Konditsioner', mid: 150 },
+    { text: '5% chegirma', mid: 210 },
+    { text: 'Parking joy', mid: 270 },
+    { text: 'Dizayn loyiha', mid: 330 }
+  ];
+  var wheel = document.getElementById('wheel');
+  var spin = document.getElementById('spin');
+  var next = document.getElementById('next');
+  var prizeEl = document.getElementById('prize');
+  var turns = 0;
+
+  spin.addEventListener('click', function () {
+    spin.disabled = true; spin.textContent = 'AYLANMOQDA...';
+    var i = Math.floor(Math.random() * PRIZES.length);
+    var p = PRIZES[i];
+    turns += 5 + Math.floor(Math.random() * 3);
+    var angle = turns * 360 + (360 - p.mid);
+    wheel.style.transform = 'rotate(' + angle + 'deg)';
+    BK.track('CompleteRegistration', { content_name: 'loto', content_category: p.text });
+
+    setTimeout(function () {
+      prizeEl.textContent = 'Sizning sovg‘angiz: ' + p.text;
+      prizeEl.classList.add('on');
+      spin.textContent = 'AYLANTIRILDI';
+      next.classList.add('on');
+      try { localStorage.setItem('bk_prize', p.text); } catch (e) {}
+    }, 4700);
+  });
+
+  next.addEventListener('click', function () { location.href = 'rahmat.html'; });
+})();
+</script>
+</body>
+</html>
