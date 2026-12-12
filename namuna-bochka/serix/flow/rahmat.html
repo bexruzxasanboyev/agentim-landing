@@ -45,7 +45,7 @@
     <div class="now">3 · Telegram kanal</div>
   </div>
 
-  <h1>Rahmat, <em id="who">do‘stim</em>!</h1>
+  <h1 id="title">Rahmat!</h1>
   <p class="body">Siz ro‘yxatdan o‘tdingiz. Taqdimot havolasi yopiq Telegram kanalda beriladi. Hozir kanalga qo‘shilib oling.</p>
   <p class="prize" id="prize" hidden></p>
 
@@ -62,8 +62,9 @@
   var name = '';
   try { name = localStorage.getItem('bk_name') || ''; } catch (e) {}
   if (name) {
-    document.getElementById('who').textContent = name.charAt(0).toUpperCase() + name.slice(1);
-    document.title = 'Rahmat, ' + name + '! — Serix Bochka Resort';
+    var nm = name.charAt(0).toUpperCase() + name.slice(1);
+    document.getElementById('title').innerHTML = 'Rahmat, <em>' + nm + '</em>!';
+    document.title = 'Rahmat, ' + nm + '! — Serix Bochka Resort';
   }
   var prize = '';
   try { prize = localStorage.getItem('bk_prize') || ''; } catch (e) {}
